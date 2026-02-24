@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wenhui Zhang</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300&family=Karla:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --caption: #999;
+  --serif: 'Cormorant', Georgia, serif;
+  --sans: 'Karla', -apple-system, Helvetica Neue, sans-serif;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1.6rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.name {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+.tagline {
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--caption);
+  letter-spacing: 0.04em;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 6rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.photo {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.photo:hover img {
+  transform: scale(1.03);
+  opacity: 0.9;
+}
+
+.photo .cap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.2rem 0.8rem 0.7rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo:hover .cap { opacity: 1; }
+
+.cap span {
+  font-size: 0.68rem;
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.location-label {
+  grid-column: 1 / -1;
+  padding: 2.5rem 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.location-label:first-child { padding-top: 0; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.97);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: 88vw;
+  max-height: 90vh;
+  object-fit: contain;
+  animation: lbIn 0.2s ease;
+}
+
+@keyframes lbIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.lb-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  background: none;
+  border: none;
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--caption);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.lb-close:hover { color: var(--text); }
+
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #ccc;
+  cursor: pointer;
+  padding: 1rem;
+  transition: color 0.2s;
+  user-select: none;
+}
+
+.lb-nav:hover { color: var(--text); }
+.lb-nav.prev { left: 1rem; }
+.lb-nav.next { right: 1rem; }
+
+.lb-caption {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: 300;
+  color: var(--caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-size: 0.65rem;
+  color: #ccc;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  header { padding: 1.2rem 1.5rem; flex-direction: column; gap: 0.3rem; }
+  main { padding: 1.5rem 1rem 4rem; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+}
+
+@media (max-width: 480px) {
+  main { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  .location-label { font-size: 0.65rem; padding: 1.8rem 0 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="name">Wenhui Zhang</span>
+  <span class="tagline">AI PM @ Tencent · HY Multimodal ︱ ESCP GE × GaTech CS</span>
+</header>
+
+<!--
+  ════════════════════════════════════════════════
+  HOW TO EDIT:
+
+  Add a location label (spans full row):
+    <div class="location-label">City, Year</div>
+
+  Add a photo:
+    <div class="photo" data-loc="City, Year">
+      <img src="photos/filename.jpg" alt="">
+      <div class="cap"><span>City, Year</span></div>
+    </div>
+
+  All photos display at the same 3:4 size, auto-cropped.
+  Just add items — the grid handles the rest.
+  ════════════════════════════════════════════════
+-->
+
+<main>
+
+  <div class="location-label">Mexico City, 2025</div>
+  <div class="photo" data-loc="Mexico City, 2025"><img src="photos/photo_01_1.jpg" alt=""><div class="cap"><span>Mexico City</span></div></div>
+  <div class="photo" data-loc="Mexico City, 2025"><img src="photos/photo_01_2.jpg" alt=""><div class="cap"><span>Mexico City</span></div></div>
+  <div class="photo" data-loc="Mexico City, 2025"><img src="photos/photo_01_3.jpg" alt=""><div class="cap"><span>Mexico City</span></div></div>
+  <div class="photo" data-loc="Mexico City, 2025"><img src="photos/photo_02_1.jpg" alt=""><div class="cap"><span>Mexico City</span></div></div>
+  <div class="photo" data-loc="Mexico City, 2025"><img src="photos/photo_02_2.jpg" alt=""><div class="cap"><span>Mexico City</span></div></div>
+
+  <div class="location-label">Boston, 2025</div>
+  <div class="photo" data-loc="Boston, 2025"><img src="photos/photo_03_1.jpg" alt=""><div class="cap"><span>Boston</span></div></div>
+  <div class="photo" data-loc="Boston, 2025"><img src="photos/photo_03_2.jpg" alt=""><div class="cap"><span>Boston</span></div></div>
+  <div class="photo" data-loc="Boston, 2025"><img src="photos/photo_03_3.jpg" alt=""><div class="cap"><span>Boston</span></div></div>
+
+  <div class="location-label">Rome & Vatican City, 2025</div>
+  <div class="photo" data-loc="Rome & Vatican City, 2025"><img src="photos/photo_04_1.jpg" alt=""><div class="cap"><span>Rome</span></div></div>
+  <div class="photo" data-loc="Rome & Vatican City, 2025"><img src="photos/photo_04_2.jpg" alt=""><div class="cap"><span>Vatican City</span></div></div>
+  <div class="photo" data-loc="Rome & Vatican City, 2025"><img src="photos/photo_04_3.jpg" alt=""><div class="cap"><span>Rome</span></div></div>
+
+  <div class="location-label">Bosnia and Herzegovina & Serbia, 2025</div>
+  <div class="photo" data-loc="Bosnia & Serbia, 2025"><img src="photos/photo_05_1.jpg" alt=""><div class="cap"><span>Sarajevo</span></div></div>
+  <div class="photo" data-loc="Bosnia & Serbia, 2025"><img src="photos/photo_05_2.jpg" alt=""><div class="cap"><span>Bosnia</span></div></div>
+  <div class="photo" data-loc="Bosnia & Serbia, 2025"><img src="photos/photo_05_3.jpg" alt=""><div class="cap"><span>Serbia</span></div></div>
+  <div class="photo" data-loc="Bosnia & Serbia, 2025"><img src="photos/photo_05_4.jpg" alt=""><div class="cap"><span>Serbia</span></div></div>
+
+  <div class="location-label">Vienna & Budapest, 2024</div>
+  <div class="photo" data-loc="Vienna & Budapest, 2024"><img src="photos/photo_06_1.jpg" alt=""><div class="cap"><span>Vienna</span></div></div>
+  <div class="photo" data-loc="Vienna & Budapest, 2024"><img src="photos/photo_06_2.jpg" alt=""><div class="cap"><span>Budapest</span></div></div>
+
+  <div class="location-label">Oslo, Norway, 2024</div>
+  <div class="photo" data-loc="Oslo, Norway, 2024"><img src="photos/photo_07_1.jpg" alt=""><div class="cap"><span>Oslo</span></div></div>
+  <div class="photo" data-loc="Oslo, Norway, 2024"><img src="photos/photo_07_2.jpg" alt=""><div class="cap"><span>Oslo</span></div></div>
+  <div class="photo" data-loc="Oslo, Norway, 2024"><img src="photos/photo_07_3.jpg" alt=""><div class="cap"><span>Oslo</span></div></div>
+
+  <div class="location-label">Brussels, Belgium, 2024</div>
+  <div class="photo" data-loc="Brussels, Belgium, 2024"><img src="photos/photo_08_1.jpg" alt=""><div class="cap"><span>Brussels</span></div></div>
+  <div class="photo" data-loc="Brussels, Belgium, 2024"><img src="photos/photo_08_2.jpg" alt=""><div class="cap"><span>Brussels</span></div></div>
+
+  <div class="location-label">Valletta, Malta, 2024</div>
+  <div class="photo" data-loc="Valletta, Malta, 2024"><img src="photos/photo_09_1.jpg" alt=""><div class="cap"><span>Valletta</span></div></div>
+  <div class="photo" data-loc="Valletta, Malta, 2024"><img src="photos/photo_09_2.jpg" alt=""><div class="cap"><span>Valletta</span></div></div>
+  <div class="photo" data-loc="Valletta, Malta, 2024"><img src="photos/photo_09_3.jpg" alt=""><div class="cap"><span>Valletta</span></div></div>
+  <div class="photo" data-loc="Valletta, Malta, 2024"><img src="photos/photo_09_4.jpg" alt=""><div class="cap"><span>Valletta</span></div></div>
+
+  <div class="location-label">Keukenhof Garden, 2024</div>
+  <div class="photo" data-loc="Keukenhof Garden, 2024"><img src="photos/photo_10_1.jpg" alt=""><div class="cap"><span>Keukenhof</span></div></div>
+  <div class="photo" data-loc="Keukenhof Garden, 2024"><img src="photos/photo_10_2.jpg" alt=""><div class="cap"><span>Keukenhof</span></div></div>
+  <div class="photo" data-loc="Keukenhof Garden, 2024"><img src="photos/photo_10_3.jpg" alt=""><div class="cap"><span>Keukenhof</span></div></div>
+  <div class="photo" data-loc="Keukenhof Garden, 2024"><img src="photos/photo_10_4.jpg" alt=""><div class="cap"><span>Keukenhof</span></div></div>
+
+</main>
+
+<footer>© 2026 Wenhui Zhang</footer>
+
+<div class="lightbox" id="lb">
+  <button class="lb-close" onclick="lbClose()">Close</button>
+  <button class="lb-nav prev" onclick="lbNav(-1)">‹</button>
+  <button class="lb-nav next" onclick="lbNav(1)">›</button>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-caption" id="lb-cap"></div>
+</div>
+
+<script>
+const photos = [...document.querySelectorAll('.photo')];
+let cur = 0;
+photos.forEach((p, i) => p.addEventListener('click', () => { cur = i; lbOpen(); }));
+function lbOpen() {
+  const img = photos[cur].querySelector('img');
+  document.getElementById('lb-img').src = img.src;
+  document.getElementById('lb-cap').textContent = photos[cur].dataset.loc || '';
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function lbClose() {
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lbNav(d) {
+  cur = (cur + d + photos.length) % photos.length;
+  lbOpen();
+}
+document.getElementById('lb').addEventListener('click', e => { if (e.target.id === 'lb') lbClose(); });
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lb').classList.contains('open')) return;
+  if (e.key === 'Escape') lbClose();
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+});
+</script>
+</body>
+</html>
